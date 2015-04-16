@@ -12,4 +12,4 @@ Developers:
 Rust Resources:
 ----------------
 
-https://rust-lang.org
+http://www.rust-lang.org
