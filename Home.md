@@ -8,6 +8,7 @@ Developers:
 -----------
 - Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
 - Benjamin Zengin - b.zengin@fu-berlin.de
+- Finn Wilke - finn.wilke@fu-berlin.de
 
 
 Rust Resources:
