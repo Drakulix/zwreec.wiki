@@ -15,6 +15,6 @@ Rust Resources:
 
 http://www.rust-lang.org
 
-Tutorial: http://doc.rust-lang.org/1.0.0-beta/book/
-Examples: http://rustbyexample.com/
-Standard Library Documentation: http://doc.rust-lang.org/1.0.0-beta/std/
+- Tutorial: http://doc.rust-lang.org/1.0.0-beta/book/
+- Examples: http://rustbyexample.com/
+- Standard Library Documentation: http://doc.rust-lang.org/1.0.0-beta/std/
