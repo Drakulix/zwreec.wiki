@@ -9,6 +9,7 @@ Developers:
 - Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
 - Benjamin Zengin - b.zengin@fu-berlin.de
 - Finn Wilke - finn.wilke@fu-berlin.de
+- Markus Sähn - papierschiff@zedat.fu-berlin.de
 
 
 Rust Resources:
@@ -19,3 +20,4 @@ http://www.rust-lang.org
 - Tutorial: http://doc.rust-lang.org/1.0.0-beta/book/
 - Examples: http://rustbyexample.com/
 - Standard Library Documentation: http://doc.rust-lang.org/1.0.0-beta/std/
+- Sublime Text Rust Unterstützung: https://github.com/jhasse/sublime-rust
