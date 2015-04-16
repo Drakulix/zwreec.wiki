@@ -6,7 +6,7 @@ This stuff is still in Development.
 
 Developers:
 -----------
-- Victor Brekenfeld - victor.brekenfeld@fu-berlin.de
+- Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
 
 
 Rust Resources:
