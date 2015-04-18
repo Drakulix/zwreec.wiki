@@ -451,3 +451,7 @@ To do that, you can use the guide from
 After that, you and your colleges can review and talk about the changes using
 the comments of the pull requests. After that, the pull request can be acepted,
 denied or be further updated.
+
+
+Have fun,
+Franz
