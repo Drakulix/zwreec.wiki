@@ -22,3 +22,9 @@ http://www.rust-lang.org
 - Examples: http://rustbyexample.com/
 - Standard Library Documentation: http://doc.rust-lang.org/1.0.0-beta/std/
 - Sublime Text Rust Unterstützung: https://github.com/jhasse/sublime-rust
+
+Z-Code Intepreters:
+-------------------
+- Linux: [Gargoyle](http://ccxvii.net/gargoyle/)
+- OSX: [Spatterlight](http://ccxvii.net/spatterlight/)
+- Linux / OSX / iPhone: [Frotz](http://frotz.sourceforge.net)
