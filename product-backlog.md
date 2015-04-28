@@ -9,3 +9,5 @@
 * [3] [backend]  jump implementierung
 * [3] [backend]  auf eingabe regieren
 * [1] [backend]  unicode-unterstützung
+
+Erklärung: aufgaben nach ihrer priorität geordnet (oben bedeutet wichtig) um das projekt bis zum ende fertigzustellen. (nur als vorschlag gedacht)
