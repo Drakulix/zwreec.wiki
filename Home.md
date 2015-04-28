@@ -11,6 +11,7 @@ Developers:
 - Finn Wilke - finn.wilke@fu-berlin.de
 - Markus Sähn - papierschiff@zedat.fu-berlin.de
 - Franz Greiling - franz.greiling@fu-berlin.de
+- Erik Sporns - berikobama@zedat.fu-berlin.de
 
 
 Rust Resources:
