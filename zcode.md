@@ -65,7 +65,11 @@ es gibt mehrere arten an jumps und benutzen unterschiedliche modelle für die ad
 diese liste ist unvollständig und kann ich in zukunft noch ändern
 * **call_1n** ruft eine routine auf (und wirft das result weg). im vgl zu labels bieten routinen 16 lokale variablen.
 * **jump** springt zu einem label
-* **je** springt zu einem label, wenn eine bedingung gleich ist (z.b. a==b)
+* **vergleichs** springt zu einem label, wenn eine bedingung erfüllt ist
+ * **je** a==b
+ * **jl** a < b
+ * **jg** a > b
+ * **jz** a==0
 * **quit** beendet das programm
 * **print** gibt einen z-encdodierten string aus
 * **new_line** gibt einen zeilenumbruch aus
