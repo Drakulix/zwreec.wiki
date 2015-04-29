@@ -2,10 +2,8 @@ für mehr informationen bezüglich zcode
 
 http://inform-fiction.org/zmachine/standards/z1point1/index.html
 
-header: http://inform-fiction.org/zmachine/standards/z1point1/sect11.html
 
-aufbau
-
+# aufbau
 
                                     bytes
     header                          0-63
@@ -25,9 +23,7 @@ aufbau
     Program Counter                 2048-... (kann auch weiter vorne sein)
 
 
------
-
-strings:
+# strings:
 
     B2 72 97 45 25 F4 05 BA (print world)
     B2 72 91 45 25 F4 05 BA (print wolld)
@@ -58,3 +54,9 @@ B2 ist opcode 178, entspricht also "print __literal-string__"
 
 die speicheradresse für die zeichen steht im header im 52.byte. falls die 0 ist, liegt bei z8 die tabelle ab dem 64.byte.
 von der dezimalzahl zur speicheradresse geht es in indem die zahl mit 6 subtrahiert und mit 64 addiert wird. z.b.: w entspricht 28, 28-6+64.
+
+# jumps
+es gibt mehrere arten an jumps und benutzen unterschiedliche modelle für die adresse wohin gesprungen werden soll (vgl write_jumps)
+* routine (sprint z.b mit op_call_n zu einer routine); eine routine muss bei einer durch 8 teilbaren speicheradresse liegen, am 0. byte dieser adresse befindet sich die anzahl der lokalen variablen in der routine, gefolgt von den initialwerten
+* jumps (z.b. mit op_jump) sind sprünge zu einem label. am "ort" der labels befindet sich der befehl für die 1. anweisung nach einem label.
+* branch (z.b. bei op_je) sind sprünge mit einer bedingung.
