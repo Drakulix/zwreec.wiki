@@ -60,3 +60,19 @@ es gibt mehrere arten an jumps und benutzen unterschiedliche modelle für die ad
 * routine (sprint z.b mit op_call_n zu einer routine); eine routine muss bei einer durch 8 teilbaren speicheradresse liegen, am 0. byte dieser adresse befindet sich die anzahl der lokalen variablen in der routine, gefolgt von den initialwerten
 * jumps (z.b. mit op_jump) sind sprünge zu einem label. am "ort" der labels befindet sich der befehl für die 1. anweisung nach einem label.
 * branch (z.b. bei op_je) sind sprünge mit einer bedingung.
+
+# wichtige befehle
+diese liste ist unvollständig und kann ich in zukunft noch ändern
+* **call_1n** ruft eine routine auf (und wirft das result weg). im vgl zu labels bieten routinen 16 lokale variablen.
+* **jump** springt zu einem label
+* **je** springt zu einem label, wenn eine bedingung gleich ist (z.b. a==b)
+* **quit** beendet das programm
+* **print** gibt einen z-encdodierten string aus
+* **new_line** gibt einen zeilenumbruch aus
+* **read_char** liest _eine_ tastatureingabe aus und speichert diese in einer variable
+* operatoren
+ * add
+ * div
+ * sub
+ * mul
+* ...
