@@ -12,6 +12,7 @@ Developers:
 - Markus Sähn - papierschiff@zedat.fu-berlin.de
 - Franz Greiling - franz.greiling@fu-berlin.de
 - Erik Sporns - berikobama@zedat.fu-berlin.de
+- Irina Makarenko - irina.makarenko@fu-berlin.de
 
 
 Rust Resources:
