@@ -80,3 +80,10 @@ diese liste ist unvollständig und kann ich in zukunft noch ändern
  * sub
  * mul
 * ...
+
+# arbeiten im hexeditor
+* das wichtigste steht aktuell ab position 2048
+* hex-zahlen um auf op-codes zu schließen (geht praktisch nur bei den 0OP-codes "einfach", weil diese keine kodierunk für die kommenden argumente / parameter enthalten)
+ * 0x8f: call_1n
+ * 0xb2: print
+ * ...
