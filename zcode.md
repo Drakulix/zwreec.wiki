@@ -1,6 +1,7 @@
 für mehr informationen bezüglich zcode
 
-http://inform-fiction.org/zmachine/standards/z1point1/index.html
+http://inform-fiction.org/zmachine/standards/z1point1/index.html  
+http://ifarchive.giga.or.at/if-archive/infocom/interpreters/specification/zspec02/zmach06e.pdf
 
 
 # aufbau
@@ -87,3 +88,8 @@ diese liste ist unvollständig und kann ich in zukunft noch ändern
  * 0x8f: call_1n
  * 0xb2: print
  * ...
+
+# variablen
+* lokale variablen nutzen (0x00-0x15), rede routine kann also 16 variablen nutzen. diese werden nach der routine initalisiert (siehe "routine" in jumps)
+* globale variablen gibt es insgesamt 240 (0x10-0xff), die initialisierungstabelle geht bei der speicheradresse los, die unter 0x0c angegeben wurde
+* haben als wert 2 bytes zur verfügung
