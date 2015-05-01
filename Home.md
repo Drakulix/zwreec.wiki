@@ -1,19 +1,17 @@
 Welcome to the zwreec wiki!
 ---------------------------
 
-This stuff is still in Development.
+This stuff is still in heavy development.
 
-
-Developers:
+Developers (ordered alphabetically):
 -----------
-- Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
 - Benjamin Zengin - b.zengin@fu-berlin.de
-- Finn Wilke - finn.wilke@fu-berlin.de
-- Markus Sähn - papierschiff@zedat.fu-berlin.de
-- Franz Greiling - franz.greiling@fu-berlin.de
 - Erik Sporns - berikobama@zedat.fu-berlin.de
+- Finn Wilke - finn.wilke@fu-berlin.de
+- Franz Greiling - franz.greiling@fu-berlin.de
 - Irina Makarenko - irina.makarenko@fu-berlin.de
-
+- Markus Sähn - papierschiff@zedat.fu-berlin.de
+- Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
 
 Rust Resources:
 ----------------
