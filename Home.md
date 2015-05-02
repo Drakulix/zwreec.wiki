@@ -12,6 +12,7 @@ Developers (ordered alphabetically):
 - Irina Makarenko - irina.makarenko@fu-berlin.de
 - Markus Sähn - papierschiff@zedat.fu-berlin.de
 - Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
+- Kai Lüke - kai.lueke@fu-berlin.de
 
 Rust Resources:
 ----------------
