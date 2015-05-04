@@ -1,1 +1,1 @@
-[Protocols](https://kvv.imp.fu-berlin.de/x/NoBiR3)
+Quick link: [Protocols](https://kvv.imp.fu-berlin.de/x/NoBiR3)
