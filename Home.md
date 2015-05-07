@@ -26,7 +26,9 @@ http://www.rust-lang.org
 - Sublime Text Rust Unterstützung: https://github.com/jhasse/sublime-rust
 
 ###Install current rust version
+```
 curl -s https://static.rust-lang.org/rustup.sh --channel=nightly --date=2015-05-01 | sh
+```
 
 Z-Code Intepreters:
 -------------------
