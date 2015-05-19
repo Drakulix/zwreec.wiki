@@ -6,14 +6,15 @@ This stuff is still in heavy development.
 Developers (ordered alphabetically):
 -----------
 
-- Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
+- Benjamin Zengin - b.zengin@fu-berlin.de
+- Erik Sporns - berikobama@zedat.fu-berlin.de
+- Finn Wilke - finn.wilke@fu-berlin.de
 - Franz Greiling - franz.greiling@fu-berlin.de
 - Irina Makarenko - irina.makarenko@fu-berlin.de
 - Kai Lüke - kai.lueke@fu-berlin.de
 - Markus Sähn - papierschiff@zedat.fu-berlin.de
-- Erik Sporns - berikobama@zedat.fu-berlin.de
-- Finn Wilke - finn.wilke@fu-berlin.de
-- Benjamin Zengin - b.zengin@fu-berlin.de
+- Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
+
 
 Rust Resources:
 ----------------
