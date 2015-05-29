@@ -248,7 +248,7 @@ Argumentsf
 
 
 AssignVariable
-    :   TokAssign                 E
+    :   TokAssign             E
     ;
 
 
