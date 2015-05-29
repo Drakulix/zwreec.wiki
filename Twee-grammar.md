@@ -1,19 +1,34 @@
 ```
 S
-    :   Passage               S
-    |   Passage
+    :   Passage               Sf
+    ;
+
+
+Sf
+    :   S
+    |   ε
     ;
 
 
 Passage
-    :   TokPassageName        TokTagStart               Tags                  TokTagEnd         PassageContent
-    |   TokPassageName        PassageContent
+    :   TokPassageName        Passagef
+    ;
+
+
+Passagef
+    :   TokTagStart           Tags                      TokTagEnd         PassageContent
+    |   PassageContent
     ;
 
 
 Tags
-    :   TokTag                Tags
-    |   TokTag
+    :   TokTag                Tagsf
+    ;
+
+
+Tagsf
+    :   Tags
+    |   ε
     ;
 
 
@@ -25,7 +40,7 @@ PassageContent
     |   TokFormatHeading      PassageContent
     |   Link                  PassageContent
     |   Makro                 PassageContent
-    |   Indent                PassageContent
+    |   TokFormatIndentBlock  PassageContent
     |   TokHorizontalLine     PassageContent
     |   TokNewline            PassageContent
     |   ε
@@ -86,17 +101,20 @@ MonoContent
 
 
 Link
-    :   TokPassageLink        TokVarSetStart            ExpressionList              TokVarSetEnd
-    |   TokPassageLink
+    :   TokPassageLink        Linkf
+    ;
+
+
+Linkf
+    :   TokVarSetStart        ExpressionList            TokVarSetEnd
+    |   ε
     ;
 
 
 Makro
     :   TokMakroSet           ExpressionList            TokMakroEnd
     |   TokMakroDisplay       ExpressionList            TokMakroEnd
-    |   TokMakroIf            ExpressionList            TokMakroEnd                 PassageContent              TokMakroElse          TokMakroEnd                 PassageContent              TokMakroEndIf               TokMakroEnd
-    |   TokMakroIf            ExpressionList            TokMakroEnd                 PassageContent              TokMakroElseIf        ExpressionList              TokMakroEnd                 PassageContent              TokMakroEndIf       TokMakroEnd
-    |   TokMakroIf            ExpressionList            TokMakroEnd                 PassageContent              TokMakroEndIf         TokMakroEnd
+    |   TokMakroIf            ExpressionList            TokMakroEnd                 PassageContent              Makrof
     |   TokMakroPrint         ExpressionList            TokMakroEnd
     |   TokMakroSilently      TokMakroEnd               PassageContent              TokMakroEndSilently         TokMakroEnd
     |   TokMakroNoBr          TokMakroEnd               PassageContent              TokMakroEndNoBr             TokMakroEnd
@@ -105,14 +123,21 @@ Makro
     ;
 
 
-Indent
-    :   TokFormatIndentBlock  PassageContent            TokFormatIndentBlock
+Makrof
+    :   TokMakroElse          TokMakroEnd               PassageContent              TokMakroEndIf               TokMakroEnd
+    |   TokMakroElseIf        ExpressionList            TokMakroEnd                 PassageContent              TokMakroEndIf       TokMakroEnd
+    |   TokMakroEndIf         TokMakroEnd
     ;
 
 
 ExpressionList
-    :   Expression            TokSemiColon              ExpressionList
-    |   Expression
+    :   Expression            ExpressionListf
+    ;
+
+
+ExpressionListf
+    :   TokSemiColon          ExpressionList
+    |   ε
     ;
 
 
@@ -123,69 +148,69 @@ Expression
 
 
 E
-    :   T                     E'
+    :   T                     E2
     ;
 
 
-E'
-    :   TokCompOp(or)         T                         E'
+E2
+    :   TokCompOp(or)         T                         E2
     |   ε
     ;
 
 
 T
-    :   B                     T'
+    :   B                     T2
     ;
 
 
-T'
-    :   TokCompOp(and)        B                         T'
+T2
+    :   TokCompOp(and)        B                         T2
     |   ε
     ;
 
 
 B
-    :   F                     B'
+    :   F                     B2
     ;
 
 
-B'
-    :   TokCompOp(is)         F                         B'
-    |   TokCompOp(==)         F                         B'
-    |   TokCompOp(eq)         F                         B'
-    |   TokCompOp(neq)        F                         B'
-    |   TokCompOp(>)          F                         B'
-    |   TokCompOp(gt)         F                         B'
-    |   TokCompOp(>=)         F                         B'
-    |   TokCompOp(gte)        F                         B'
-    |   TokCompOp(<)          F                         B'
-    |   TokCompOp(lt)         F                         B'
-    |   TokCompOp(<=)         F                         B'
-    |   TokCompOp(lte)        F                         B'
+B2
+    :   TokCompOp(is)         F                         B2
+    |   TokCompOp(==)         F                         B2
+    |   TokCompOp(eq)         F                         B2
+    |   TokCompOp(neq)        F                         B2
+    |   TokCompOp(>)          F                         B2
+    |   TokCompOp(gt)         F                         B2
+    |   TokCompOp(>=)         F                         B2
+    |   TokCompOp(gte)        F                         B2
+    |   TokCompOp(<)          F                         B2
+    |   TokCompOp(lt)         F                         B2
+    |   TokCompOp(<=)         F                         B2
+    |   TokCompOp(lte)        F                         B2
     |   ε
     ;
 
 
 F
-    :   G                     F'
+    :   G                     F2
     ;
 
 
-F'
-    :   TokNumOp(+)           G                         F'
-    |   TokNumOp(-)           G                         F'
+F2
+    :   TokNumOp(+)           G                         F2
+    |   TokNumOp(-)           G                         F2
     |   ε
     ;
 
 G
-    :   H                     G'
+    :   H                     G2
     ;
 
 
-G'
-    :   TokNumOp(*)           H                         G'
-    |   TokNumOp(/)           H                         G'
-    |   TokNumOp(%)           H                         G'
+G2
+    :   TokNumOp(*)           H                         G2
+    |   TokNumOp(/)           H                         G2
+    |   TokNumOp(%)           H                         G2
     |   ε
     ;
 
@@ -201,19 +226,29 @@ H
 
 
 Function
-    :   TokFunction           Arguments                 TokArgsEnd
-    |   TokFunction           TokArgsEnd
+    :   TokFunction           Functionf
+    ;
+
+
+Functionf
+    :   Arguments             TokArgsEnd
+    |   TokArgsEnd
     ;
 
 
 Arguments
-    :   Expression            TokColon                  Arguments
-    |   Expression
+    :   Expression            Argumentsf
+    ;
+
+
+Argumentsf
+    :   TokColon              Arguments
+    |   ε
     ;
 
 
 AssignVariable
-    :   TokVariable           TokAssign                 E
+    :   TokAssign                 E
     ;
 
 
