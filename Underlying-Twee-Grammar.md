@@ -1,4 +1,7 @@
+This grammar is unambiguous and left factored. Left recursion has been eliminated.
+
 ```
+
 S
     :   Passage               Sf
     ;
@@ -140,12 +143,15 @@ ExpressionListf
     |   ε
     ;
 
-
 Expression
     :   AssignVariable
     |   E
     ;
 
+/// Start of expression definition
+// ensures operator precedence and left associativity by using different levels of precedence
+// operators on the same line have the same associativity and precedence
+// for further information see Dragon Book page 49
 
 E
     :   T                     E2
@@ -224,6 +230,7 @@ H
     |   TokVariable
     ;
 
+/// End of expression definition
 
 Function
     :   TokFunction           Functionf
@@ -248,7 +255,7 @@ Argumentsf
 
 
 AssignVariable
-    :   TokAssign             E
+    :   TokAssign                 E
     ;
 
 
@@ -258,4 +265,5 @@ DataType
     |   TokString
     |   TokBool
     ;
+
 ```
