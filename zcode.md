@@ -23,7 +23,7 @@ http://ifarchive.giga.or.at/if-archive/infocom/interpreters/specification/zspec0
     Program Counter                 2048-... (kann auch weiter vorne sein)
 
 
-# Strings:
+# Strings
 
     B2 72 97 45 25 F4 05 BA (print world)
     B2 72 91 45 25 F4 05 BA (print wolld)
