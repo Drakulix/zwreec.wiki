@@ -1,15 +1,14 @@
-für mehr informationen bezüglich zcode
-
+For more informations visit:
 http://inform-fiction.org/zmachine/standards/z1point1/index.html  
 http://ifarchive.giga.or.at/if-archive/infocom/interpreters/specification/zspec02/zmach06e.pdf
 
 
-# aufbau
+# Structure
 
                                     bytes
     header                          0-63
     alphabet                        64-141
-    header extension table          142-149 (kann selbst definiert werden)
+    header extension table          142-149 (may be defined to your needs)
     global                          150-629
     Object tabelle                  630- ... (dependes on how many objects)
         property defaults table     126 bytes
@@ -24,14 +23,15 @@ http://ifarchive.giga.or.at/if-archive/infocom/interpreters/specification/zspec0
     Program Counter                 2048-... (kann auch weiter vorne sein)
 
 
-# strings:
+# Strings:
 
     B2 72 97 45 25 F4 05 BA (print world)
     B2 72 91 45 25 F4 05 BA (print wolld)
 
-B2 ist opcode 178, entspricht also "print __literal-string__"
-3 buchstaben entsprechen 2 byte, wobei das 1. bit das "ist zu ende" bit ist.
+B2 is equal to opcode 178, which is "print __literal-string__".
+3 chars are mapped to 2 bytes. The first bit of every two-byte packs is the end marker of the string.
 
+Example:
 
     wor:
     72       97      
@@ -53,43 +53,46 @@ B2 ist opcode 178, entspricht also "print __literal-string__"
      -fst-      -3rd-
           -2nd--
 
-die speicheradresse für die zeichen steht im header im 52.byte. falls die 0 ist, liegt bei z8 die tabelle ab dem 64.byte.
-von der dezimalzahl zur speicheradresse geht es in indem die zahl mit 6 subtrahiert und mit 64 addiert wird. z.b.: w entspricht 28, 28-6+64.
+The memory address for the alphabet is the 52. byte of the header. By convention the alphabet itself starts at the address or, if the byte is 0, at the 64. byte of the file.
+To convert the decimal position of each char to the correct address you add 64 and subtract 6.
+e.g.: w is 28, 28-6+64.
 
-# jumps
-es gibt mehrere arten an jumps und benutzen unterschiedliche modelle für die adresse wohin gesprungen werden soll (vgl write_jumps)
-* routine (sprint z.b mit op_call_n zu einer routine); eine routine muss bei einer durch 8 teilbaren speicheradresse liegen, am 0. byte dieser adresse befindet sich die anzahl der lokalen variablen in der routine, gefolgt von den initialwerten
-* jumps (z.b. mit op_jump) sind sprünge zu einem label. am "ort" der labels befindet sich der befehl für die 1. anweisung nach einem label.
-* branch (z.b. bei op_je) sind sprünge mit einer bedingung.
+# Jumps
+There are several kinds of jumps with different ways to handle the destination address:
+* routine (jumps e.g with op_call_n to a routine); The address of this jump must be dividable by 8. 
+At the address itself are the number of the lokal variables followed by some initial values. 
+* jumps (e.g. with op_jump) are classic unconditional jumps to a label. The label itself points to the 
+first instruction after the position.
+* branch (e.g. with op_je) are simple conditional jumps.
 
-# wichtige befehle
-diese liste ist unvollständig und kann ich in zukunft noch ändern
-* **call_1n** ruft eine routine auf (und wirft das result weg). im vgl zu labels bieten routinen 16 lokale variablen.
-* **jump** springt zu einem label
-* **vergleichs** springt zu einem label, wenn eine bedingung erfüllt ist
+# Notable commands
+Note: This list is not completed. It will be expanded in the near future.
+* **call_1n** calls a routine and ignores the result. the main difference between routines and jumps is that a routine call binds 16 local variables to the call.
+* **jump** simple unconditional jump
+* **conditional jumps** jumps depending on a condition
  * **je** a==b
  * **jl** a < b
  * **jg** a > b
  * **jz** a==0
-* **quit** beendet das programm
-* **print** gibt einen z-encdodierten string aus
-* **new_line** gibt einen zeilenumbruch aus
-* **read_char** liest _eine_ tastatureingabe aus und speichert diese in einer variable
-* operatoren
+* **quit** quits the programm
+* **print** prints a z-encoded string
+* **new_line** prints a linefeed
+* **read_char** reads _one_ keystroke and saves the result
+* arithmetic operators
  * add
  * div
  * sub
  * mul
 * ...
 
-# arbeiten im hexeditor
-* das wichtigste steht aktuell ab position 2048
-* hex-zahlen um auf op-codes zu schließen (geht praktisch nur bei den 0OP-codes "einfach", weil diese keine kodierunk für die kommenden argumente / parameter enthalten)
+# Editing files with a Hexeditor
+* Actual Programmcode starts at byte 2048
+* It is possible to read hex-numbers as opcodes, but you need to do some calculations if the opcode is not an 0-op (due to Parameter encoding)
  * 0x8f: call_1n
  * 0xb2: print
  * ...
 
-# variablen
-* lokale variablen nutzen (0x00-0x15), rede routine kann also 16 variablen nutzen. diese werden nach der routine initalisiert (siehe "routine" in jumps)
-* globale variablen gibt es insgesamt 240 (0x10-0xff), die initialisierungstabelle geht bei der speicheradresse los, die unter 0x0c angegeben wurde
-* haben als wert 2 bytes zur verfügung
+# Variables
+* Local variables are in the range 0x00 to 0x15, which offers the programmer 16 variables for each routine. 
+* The rest of the space (0x10-0xff) is populated by global variables. The initial values are stored in a table which starts at the address given at byte 0x0c. 
+* Each variable has 16 bit width.
