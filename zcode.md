@@ -99,3 +99,8 @@ Note: This list is not completed. It will be expanded in the near future.
 * Local variables are in the range 0x00 to 0x15, which offers the programmer 16 variables for each routine. 
 * The rest of the space (0x10-0xff) is populated by global variables. The initial values are stored in a table which starts at the address given at byte 0x0c. 
 * Each variable has 16 bit width.
+
+#unicode
+there a two possibilities to print unicode:
+* print_unicode
+* unicode-table with 97 differents characters (155-251)
