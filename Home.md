@@ -28,7 +28,7 @@ http://www.rust-lang.org
 
 ###Install current rust version
 ```
-curl -s https://static.rust-lang.org/rustup.sh | sh -s -- --channel=nightly --date=2015-05-16
+curl -s https://static.rust-lang.org/rustup.sh | sh -s -- --channel=nightly --date=2015-06-02
 ```
 
 Z-Code Intepreters:
