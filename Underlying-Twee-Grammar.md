@@ -4,6 +4,7 @@ This grammar is unambiguous and left factored. Left recursion has been eliminate
 
 ```
 
+
 S
     :   Passage               Sf
     ;
@@ -44,7 +45,7 @@ PassageContent
     |   TokFormatNumbList     PassageContent
     |   TokFormatHeading      PassageContent
     |   Link                  PassageContent
-    |   Makro                 PassageContent
+    |   Macro                 PassageContent
     |   TokFormatIndentBlock  PassageContent
     |   TokHorizontalLine     PassageContent
     |   TokNewline            PassageContent
@@ -100,7 +101,6 @@ MonoFormatting
 
 MonoContent
     :   TokText               MonoContent
-    |   TokNewline            MonoContent
     |   ε
     ;
 
@@ -116,23 +116,28 @@ Linkf
     ;
 
 
-Makro
-    :   TokMakroSet           ExpressionList            TokMakroEnd
-    |   TokMakroDisplay       ExpressionList            TokMakroEnd
-    |   TokMakroIf            ExpressionList            TokMakroEnd                 PassageContent              Makrof
-    |   TokMakroPrint         ExpressionList            TokMakroEnd
-    |   TokMakroSilently      TokMakroEnd               PassageContent              TokMakroEndSilently         TokMakroEnd
-    |   TokMakroNoBr          TokMakroEnd               PassageContent              TokMakroEndNoBr             TokMakroEnd
-    |   TokMakroVar           TokMakroEnd
-    |   TokMakroPassageName   TokMakroEnd
-    |   TokMakroStart
+Macro
+    :   TokMacroSet           ExpressionList            TokMacroEnd
+    |   TokMacroDisplay       ExpressionList            TokMacroEnd
+    |   TokMacroIf            ExpressionList            TokMacroEnd                 PassageContent              ElseIf            EndIf
+    |   TokMacroPrint         ExpressionList            TokMacroEnd
+    |   TokMacroSilently      TokMacroEnd               PassageContent              TokMacroEndSilently         TokMacroEnd
+    |   TokMacroNoBr          TokMacroEnd               PassageContent              TokMacroEndNoBr             TokMacroEnd
+    |   TokMacroVar           TokMacroEnd
+    |   TokMacroPassageName   TokMacroEnd
+    |   TokMacroStart
     ;
 
 
-Makrof
-    :   TokMakroElse          TokMakroEnd               PassageContent              TokMakroEndIf               TokMakroEnd
-    |   TokMakroElseIf        ExpressionList            TokMakroEnd                 PassageContent              TokMakroEndIf       TokMakroEnd
-    |   TokMakroEndIf         TokMakroEnd
+ElseIf
+    :   TokMacroElseIf        ExpressionList            TokMacroEnd                 PassageContent              ElseIf
+    |   ε
+    ;
+
+
+EndIf
+    :   TokMacroElse          TokMacroEnd               PassageContent              TokMacroEndIf               TokMacroEnd
+    |   TokMacroEndIf         TokMacroEnd
     ;
 
 
@@ -145,6 +150,7 @@ ExpressionListf
     :   TokSemiColon          ExpressionList
     |   ε
     ;
+
 
 Expression
     :   AssignVariable
@@ -277,10 +283,10 @@ DataType
 FIRST(S) =                          { TokPassageName }
 FIRST(Sf) =                         { TokPassageName , ε }
 FIRST(Passage) =                    { TokPassageName }
-FIRST(Passagef) =                   { TokTagStart , TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart , TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart , TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink , TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently , TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock , TokHorizontalLine , TokNewline , ε }
+FIRST(Passagef) =                   { TokTagStart , TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart , TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart , TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink , TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently , TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock , TokHorizontalLine , TokNewline , ε }
 FIRST(Tags) =                       { TokTag }
 FIRST(Tagsf) =                      { TokTag , ε }
-FIRST(PassageContent) =             { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart , TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart , TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink , TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently , TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock , TokHorizontalLine , TokNewline , ε }
+FIRST(PassageContent) =             { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart , TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart , TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink , TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently , TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock , TokHorizontalLine , TokNewline , ε }
 FIRST(Formatting) =                 { TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart , TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart }
 FIRST(Boldformatting) =             { TokFormatBoldStart }
 FIRST(ItalicsFormatting) =          { TokFormatItalicStart }
@@ -289,11 +295,12 @@ FIRST(StrikeFormatting) =           { TokFormatStrikeStart }
 FIRST(SubFormatting) =              { TokFormatSubStart }
 FIRST(SupFormatting) =              { TokFormatSupStart }
 FIRST(MonoFormatting) =             { TokFormatMonoStart }
-FIRST(MonoContent) =                { TokText , TokNewline , ε }
+FIRST(MonoContent) =                { TokText , ε }
 FIRST(Link) =                       { TokPassageLink }
 FIRST(Linkf) =                      { TokVarSetStart , ε }
-FIRST(Makro) =                      { TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently , TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart }
-FIRST(Makrof) =                     { TokMakroElse , TokMakroElseIf , TokMakroEndIf }
+FIRST(Macro) =                      { TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently , TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart }
+FIRST(ElseIf) =                     { TokMacroElseIf , ε }
+FIRST(EndIf) =                      { TokMacroElse , TokMacroEndIf }
 FIRST(ExpressionList) =             { TokAssign, TokNumOp(-) , TokCompOp(Not) , TokBracketOpen , TokInt , TokFloat , TokString , TokBool , TokFunction , TokVariable }
 FIRST(ExpressionListf) =            { TokSemiColon , ε }
 FIRST(Expression) =                 { TokAssign, TokNumOp(-) , TokCompOp(Not) , TokBracketOpen , TokInt , TokFloat , TokString , TokBool , TokFunction , TokVariable }
@@ -321,7 +328,6 @@ FIRST(DataType) =                   { TokInt , TokFloat , TokString , TokBool }
 
 ```
 
-
 FOLLOW(S)                          = { FOLLOW(Sf) , $ }
                                    = { $ }
 
@@ -342,99 +348,99 @@ FOLLOW(Tagsf)                      = { FOLLOW(Tags) }
 
 FOLLOW(PassageContent)             = { FOLLOW(Passagef) , FOLLOW(PassageContent) , TokFormatBoldEnd , TokFormatItalicEnd ,
                                        TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd , TokFormatSupEnd ,
-                                       FIRST(Makrof) , TokMakroEndSilently , TokMakroEndNoBr , TokMakroEndIf }
+                                       FIRST(Macrof) , TokMacroEndSilently , TokMacroEndNoBr , TokMacroEndIf }
                                    = { TokPassageName , $ , TokFormatBoldEnd , TokFormatItalicEnd ,
                                        TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd , TokFormatSupEnd ,
-                                       TokMakroElse , TokMakroElseIf , TokMakroEndIf , TokMakroEndSilently ,
-                                       TokMakroEndNoBr }
+                                       TokMacroElse , TokMacroElseIf , TokMacroEndIf , TokMacroEndSilently ,
+                                       TokMacroEndNoBr }
 
 FOLLOW(Formatting)                 = { FIRST(PassageContent) , FOLLOW(PassageContent) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(Boldformatting)             = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(ItalicsFormatting)          = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(UnderlineFormatting)        = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(StrikeFormatting)           = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(SubFormatting)              = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(SupFormatting)              = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(MonoFormatting)             = { FOLLOW(Formatting) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(MonoContent)                = { TokFormatMonoEnd , FOLLOW(MonoContent) }
                                    = { TokFormatMonoEnd }
@@ -443,105 +449,108 @@ FOLLOW(Link)                       = { FIRST(PassageContent) , FOLLOW(PassageCon
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
 FOLLOW(Linkf)                      = { FOLLOW(Link) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
-FOLLOW(Makro)                      = FIRST(PassageContent) , FOLLOW(PassageContent)
+FOLLOW(Macro)                      = FIRST(PassageContent) , FOLLOW(PassageContent)
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
-FOLLOW(Makrof)                     = { FOLLOW(Makro) }
+FOLLOW(ElseIf)                     = { FIRST(EndIf) }
+                                   = { TokMacroElse , TokMacroEndIf }
+
+FOLLOW(EndIf)                      = { FOLLOW(Macro) }
                                    = { TokText , TokFormatBoldStart , TokFormatItalicStart , TokFormatUnderStart ,
                                        TokFormatStrikeStart , TokFormatSubStart , TokFormatSupStart , TokFormatMonoStart ,
                                        TokFormatBullList , TokFormatNumbList , TokFormatHeading , TokPassageLink ,
-                                       TokMakroSet , TokMakroDisplay , TokMakroIf ,  TokMakroPrint , TokMakroSilently ,
-                                       TokMakroNoBr , TokMakroVar , TokMakroPassageName , TokMakroStart , TokFormatIndentBlock ,
+                                       TokMacroSet , TokMacroDisplay , TokMacroIf ,  TokMacroPrint , TokMacroSilently ,
+                                       TokMacroNoBr , TokMacroVar , TokMacroPassageName , TokMacroStart , TokFormatIndentBlock ,
                                        TokHorizontalLine , TokNewline , TokPassageName , $ , TokFormatBoldEnd ,
                                        TokFormatItalicEnd , TokFormatUnderEnd , TokFormatStrikeEnd , TokFormatSubEnd ,
-                                       TokFormatSupEnd , TokMakroElse , TokMakroElseIf , TokMakroEndIf ,
-                                       TokMakroEndSilently , TokMakroEndNoBr  }
+                                       TokFormatSupEnd , TokMacroElse , TokMacroElseIf , TokMacroEndIf ,
+                                       TokMacroEndSilently , TokMacroEndNoBr  }
 
-FOLLOW(ExpressionList)             = { TokVarSetEnd , TokMakroEnd , FOLLOW(ExpressionListf) }
-                                   = { TokVarSetEnd , TokMakroEnd }
+FOLLOW(ExpressionList)             = { TokVarSetEnd , TokMacroEnd , FOLLOW(ExpressionListf) }
+                                   = { TokVarSetEnd , TokMacroEnd }
 
 FOLLOW(ExpressionListf)            = { FOLLOW(ExpressionList) }
-                                   = { TokVarSetEnd , TokMakroEnd }
+                                   = { TokVarSetEnd , TokMacroEnd }
 
 FOLLOW(Expression)                 = { FIRST(ExpressionListf) , FOLLOW(ExpressionList) , TokBracketClose ,
                                        FIRST(Argumentsf) , FOLLOW(Arguments) }
-                                   = { TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon ,
+                                   = { TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon ,
                                        TokArgsEnd }
 
 FOLLOW(E)                          = { FOLLOW(Expression) , FOLLOW(AssignVariable) }
-                                   = { TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon ,
+                                   = { TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon ,
                                        TokArgsEnd }
 
 FOLLOW(E2)                         = { FOLLOW(E) , FOLLOW(E2) }
-                                   = { TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon ,
+                                   = { TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon ,
                                        TokArgsEnd }
 
 FOLLOW(T)                          = { FIRST(E2) , FOLLOW(E) , FOLLOW(E2) }
-                                   = { TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose ,
+                                   = { TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose ,
                                        TokColon , TokArgsEnd }
 
 FOLLOW(T2)                         = { FOLLOW(T) , FOLLOW(T2) }
-                                   = { TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose ,
+                                   = { TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose ,
                                        TokColon , TokArgsEnd }
 
 FOLLOW(B)                          = { FIRST(T2) , FOLLOW(T) , FOLLOW(T2) }
-                                   = { TokCompOp(and) , TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMakroEnd ,
+                                   = { TokCompOp(and) , TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMacroEnd ,
                                        TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(B2)                         = { FOLLOW(B) , FOLLOW(B2) }
-                                   = { TokCompOp(and) , TokCompOp(or) , TokSemiColon , ε , TokVarSetEnd , TokMakroEnd ,
+                                   = { TokCompOp(and) , TokCompOp(or) , TokSemiColon , ε , TokVarSetEnd , TokMacroEnd ,
                                        TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(F)                          = { FIRST(B2) , FOLLOW(B) , FOLLOW(B2) }
                                    = { TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) , TokCompOp(neq) , TokCompOp(>) ,
                                        TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) , TokCompOp(<) , TokCompOp(lt) ,
                                        TokCompOp(<=) , TokCompOp(lte) , TokCompOp(and) , TokCompOp(or) , TokSemiColon ,
-                                       TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon , TokArgsEnd }
+                                       TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(F2)                         = { FOLLOW(F) , FOLLOW(F2) }
                                    = { TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) , TokCompOp(neq) , TokCompOp(>) ,
                                        TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) , TokCompOp(<) , TokCompOp(lt) ,
                                        TokCompOp(<=) , TokCompOp(lte) , TokCompOp(and) , TokCompOp(or) , TokSemiColon ,
-                                       TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon , TokArgsEnd }
+                                       TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(G)                          = { FIRST(F2), FOLLOW(F) , FOLLOW(F2) }
                                    = { TokNumOp(+) , TokNumOp(-) , TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) ,
                                        TokCompOp(neq) , TokCompOp(>) , TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) ,
                                        TokCompOp(<) , TokCompOp(lt) , TokCompOp(<=) , TokCompOp(lte)TokCompOp(and) ,
-                                       TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose ,
+                                       TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose ,
                                        TokColon , TokArgsEnd }
 
 FOLLOW(G2)                         = { FOLLOW(G) , FOLLOW(G2) }
                                    = { TokNumOp(+) , TokNumOp(-) , TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) ,
                                        TokCompOp(neq) , TokCompOp(>) , TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) ,
                                        TokCompOp(<) , TokCompOp(lt) , TokCompOp(<=) , TokCompOp(lte)TokCompOp(and) ,
-                                       TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose ,
+                                       TokCompOp(or) , TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose ,
                                        TokColon , TokArgsEnd }
 
 FOLLOW(H)                          = { FIRST(G2) , FOLLOW(G) , FOLLOW(G2) , FOLLOW(H) }
@@ -549,21 +558,21 @@ FOLLOW(H)                          = { FIRST(G2) , FOLLOW(G) , FOLLOW(G2) , FOLL
                                        TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) , TokCompOp(neq) , TokCompOp(>) ,
                                        TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) , TokCompOp(<) , TokCompOp(lt) ,
                                        TokCompOp(<=) , TokCompOp(lte)TokCompOp(and) , TokCompOp(or) , TokSemiColon ,
-                                       TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon , TokArgsEnd }
+                                       TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(Function)                   = { FOLLOW(H) }
                                    = { TokNumOp(*) , TokNumOp(/) , TokNumOp(%) , TokNumOp(+) , TokNumOp(-) ,
                                        TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) , TokCompOp(neq) , TokCompOp(>) ,
                                        TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) , TokCompOp(<) , TokCompOp(lt) ,
                                        TokCompOp(<=) , TokCompOp(lte)TokCompOp(and) , TokCompOp(or) , TokSemiColon ,
-                                       TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon , TokArgsEnd }
+                                       TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(Functionf)                  = { FOLLOW(Function) }
                                    = { TokNumOp(*) , TokNumOp(/) , TokNumOp(%) , TokNumOp(+) , TokNumOp(-) ,
                                        TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) , TokCompOp(neq) , TokCompOp(>) ,
                                        TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) , TokCompOp(<) , TokCompOp(lt) ,
                                        TokCompOp(<=) , TokCompOp(lte)TokCompOp(and) , TokCompOp(or) , TokSemiColon ,
-                                       TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon , TokArgsEnd }
+                                       TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon , TokArgsEnd }
 
 FOLLOW(Arguments)                  = { TokArgsEnd , FOLLOW(Argumentsf) }
                                    = { TokArgsEnd }
@@ -572,7 +581,7 @@ FOLLOW(Argumentsf)                 = { FOLLOW(Arguments) }
                                    = { TokArgsEnd }
 
 FOLLOW(AssignVariable)             = { FOLLOW(Expression) }
-                                   = { TokSemiColon , TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon ,
+                                   = { TokSemiColon , TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon ,
                                        TokArgsEnd }
 
 FOLLOW(DataType)                   = { FOLLOW(H) }
@@ -580,6 +589,6 @@ FOLLOW(DataType)                   = { FOLLOW(H) }
                                        TokCompOp(is) , TokCompOp(==) , TokCompOp(eq) , TokCompOp(neq) , TokCompOp(>) ,
                                        TokCompOp(gt) , TokCompOp(>=) , TokCompOp(gte) , TokCompOp(<) , TokCompOp(lt) ,
                                        TokCompOp(<=) , TokCompOp(lte)TokCompOp(and) , TokCompOp(or) , TokSemiColon ,
-                                       TokVarSetEnd , TokMakroEnd , TokBracketClose , TokColon , TokArgsEnd }
+                                       TokVarSetEnd , TokMacroEnd , TokBracketClose , TokColon , TokArgsEnd }
 
 ```
