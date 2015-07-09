@@ -3,6 +3,8 @@ Welcome to the zwreec wiki!
 
 This stuff is still in heavy development.
 
+[Examples](https://www.dropbox.com/sh/lk6jes5e8eolzyj/AABKl6h-sI6BM8fDftVe22GUa?dl=0)
+
 Developers (ordered alphabetically):
 -----------
 
@@ -11,7 +13,7 @@ Developers (ordered alphabetically):
 - Finn Wilke - finn.wilke@fu-berlin.de
 - Franz Greiling - franz.greiling@fu-berlin.de
 - Irina Makarenko - irina.makarenko@fu-berlin.de
-- Kai Lüke - kai.lueke@fu-berlin.de
+- Kai
 - Markus Sähn - papierschiff@zedat.fu-berlin.de
 - Victor Brekenfeld (alias Drakulix) - victor.brekenfeld@fu-berlin.de
 
