@@ -25,14 +25,14 @@ For more detailed information about our supported features and the full overview
 ### Supported links:
 * `[[passage title]]`
 * `[[displayed text|title of passage]]`
-* `[[displayed text|title of passage][$variable = expression]]`
+* `[[displayed text|title of passage][$variable ASSIGNMENT-OPERATOR expression]]`
 
 ### Supported macros:
 * `<<display expression>>` and its short form
 * `<<if expression>>`, `<<else>>`, `<<else if expression>>` and `<<endif>>`
 * `<<nobr>>` and `<<endnobr>>`
 * `<<print expression>>` and its short form
-* `<<set $var ASSIGNMENT-OPARATOR expression>>`
+* `<<set $variable ASSIGNMENT-OPERATOR expression>>`
 * `<<silently>>` and `<<endsilently>>`
 
 ### Supported data types and structures:
@@ -47,7 +47,7 @@ For more detailed information about our supported features and the full overview
 * binary comparative operators: ==, is, eq, <, lt, <=, lte, >, gt, >=, gte, !=, neq  (also for Strings)
 * unary logical operators: not, !
 * binary logical operators: &&, and, ||, or
-* assignment operators: =, to, +=, -=, *=, /*, %= (+= for Strings)
+* assignment operators (refered above as ASSIGNMENT-OPERATOR): =, to, +=, -=, *=, /*, %= (+= for Strings)
 * parentheses
 
 ### Supported functions:
