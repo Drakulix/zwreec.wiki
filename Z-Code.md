@@ -100,7 +100,7 @@ Note: This list is not completed. It will be expanded in the near future.
 * The rest of the space (0x10-0xff) is populated by global variables. The initial values are stored in a table which starts at the address given at byte 0x0c. 
 * Each variable has 16 bit width.
 
-#unicode
-there a two possibilities to print unicode:
+#Unicode
+There a two possibilities to print unicode:
 * print_unicode
 * unicode-table with 97 differents characters (155-251)
