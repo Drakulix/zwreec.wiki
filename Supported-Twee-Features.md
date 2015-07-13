@@ -32,7 +32,7 @@ For more detailed information about our supported features and the full overview
 * `<<if expression>>`, `<<else>>`, `<<else if expression>>` and `<<endif>>`
 * `<<nobr>>` and `<<endnobr>>`
 * `<<print expression>>` and its short form
-* `<<set $var = expression>>`
+* `<<set $var ASSIGNMENT-OPARATOR expression>>`
 * `<<silently>>` and `<<endsilently>>`
 
 ### Supported data types and structures:
@@ -41,7 +41,7 @@ For more detailed information about our supported features and the full overview
 * Strings
 * Variables, `$stringvar[$indexvar]` and `$stringvar.length`
 
-### Supported expressions: 
+### Supported expressions and operators: 
 * unary numeric operator: - 
 * binary numeric operators: +, -, *, /, %  (+ for Strings)
 * binary comparative operators: ==, is, eq, <, lt, <=, lte, >, gt, >=, gte, !=, neq  (also for Strings)
