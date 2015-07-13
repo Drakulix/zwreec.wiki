@@ -1,4 +1,4 @@
-For more informations visit:
+For more information visit:
 http://inform-fiction.org/zmachine/standards/z1point1/index.html  
 http://ifarchive.giga.or.at/if-archive/infocom/interpreters/specification/zspec02/zmach06e.pdf
 
