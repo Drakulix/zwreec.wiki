@@ -51,7 +51,7 @@ For more detailed information about our supported features and the full overview
 * parentheses
 * string concatenation
 
-### Supported functions as part of expressions:
+### Supported functions:
 * `confirm(string)`
 * `prompt(string, string)`
 * `random(value, value)`
