@@ -28,10 +28,10 @@ For more detailed information about our supported features and the full overview
 * `[[displayed text|title of passage][$variable = expression]]`
 
 ### Supported macros:
-* `<<display expression>>` and short display as in `<<passagename>>`
+* `<<display expression>>` and its short form
 * `<<if expression>>`, `<<else>>`, `<<else if expression>>` and `<<endif>>`
 * `<<nobr>>` and `<<endnobr>>`
-* `<<print expression>>` and short print as in `<<5+6>>`
+* `<<print expression>>` and its short form
 * `<<set expression>>`
 * `<<silently>>` and `<<endsilently>>`
 
