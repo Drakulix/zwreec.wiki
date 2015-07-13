@@ -32,26 +32,25 @@ For more detailed information about our supported features and the full overview
 * `<<if expression>>`, `<<else>>`, `<<else if expression>>` and `<<endif>>`
 * `<<nobr>>` and `<<endnobr>>`
 * `<<print expression>>` and its short form
-* `<<set expression>>`
+* `<<set $var = expression>>`
 * `<<silently>>` and `<<endsilently>>`
 
 ### Supported data types and structures:
 * Integer
 * Boolean
 * Strings
-* Variables, `$var[$indexvar]` and `$var.length`
+* Variables, `$stringvar[$indexvar]` and `$stringvar.length`
 
 ### Supported expressions: 
 * unary numeric operator: - 
-* binary numeric operators: +, -, *, /, %  
-* binary comparative operators: ==, is, eq, <, lt, <=, lte, >, gt, >=, gte, !=, neq 
+* binary numeric operators: +, -, *, /, %  (+ for Strings)
+* binary comparative operators: ==, is, eq, <, lt, <=, lte, >, gt, >=, gte, !=, neq  (also for Strings)
 * unary logical operators: not, !
 * binary logical operators: &&, and, ||, or
-* assignment operators: =, to, +=, -=, *=, /*, %=
+* assignment operators: =, to, +=, -=, *=, /*, %= (+= for Strings)
 * parentheses
-* string concatenation
 
 ### Supported functions:
-* `confirm(string)`
-* `prompt(string, string)`
+* `confirm(messagestring)`
+* `prompt(messagestring, defaultvaluestring)`
 * `random(value, value)`
