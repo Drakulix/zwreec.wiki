@@ -28,11 +28,6 @@ http://www.rust-lang.org
 - Standard Library Documentation: http://doc.rust-lang.org/1.0.0-beta/std/
 - Sublime Text Rust Unterstützung: https://github.com/jhasse/sublime-rust
 
-###Install current rust version
-```
-curl -s https://static.rust-lang.org/rustup.sh | sh -s -- --channel=nightly --date=2015-06-02
-```
-
 Z-Code Intepreters:
 -------------------
 - Linux: [Gargoyle](http://ccxvii.net/gargoyle/)
