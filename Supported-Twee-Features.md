@@ -29,7 +29,7 @@ For more detailed information about our supported features and the full overview
 
 ### Supported macros:
 * `<<display expression>>` and its short form
-* `<<if expression>>`, `<<else>>`, `<<else if expression>>` and `<<endif>>`
+* `<<if expression>>`, `<<else>>`, `<<else if expression>>`, `<<elseif expression>>` and `<<endif>>`
 * `<<nobr>>` and `<<endnobr>>`
 * `<<print expression>>` and its short form
 * `<<set $variable ASSIGNMENT-OPERATOR expression>>`
