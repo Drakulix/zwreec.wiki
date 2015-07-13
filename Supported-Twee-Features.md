@@ -10,6 +10,48 @@ There are two applications for creating stories: Twee and Twine. Twine provides 
 
 # Supported Features
 
-TODO
+Passages, tags and comments are supported. Passage names need to be unique.
+HTML and Javascript support is currently not available.
 
-For more detailed information about our supported features and the full overview of all twee features see the [Twinery](http://twinery.org), especially their [Twine Reference](http://twinery.org/wiki/twine_reference).
+For more detailed information about our supported features and the full overview of all twee features see the [Twine Reference](http://twinery.org/wiki/twine_reference) on the [Twinery](http://twinery.org).
+
+### Supported text formatting:
+* bold
+* italic
+* monospace
+* bulleted list
+* five different types of headings
+
+### Supported links:
+* `[[passage title]]`
+* `[[displayed text|title of passage]]`
+* `[[displayed text|title of passage][$variable = expression]]`
+
+### Supported macros:
+* `<<display expression>>` and short display as in `<<passagename>>`
+* `<<if expression>>`, `<<else>>`, `<<else if expression>>` and `<<endif>>`
+* `<<nobr>>` and `<<endnobr>>`
+* `<<print expression>>` and short print as in `<<5+6>>`
+* `<<set expression>>`
+* `<<silently>>` and `<<endsilently>>`
+
+### Supported data types and structures:
+* Integer
+* Boolean
+* Strings
+* Variables, `$var[$indexvar]` and `$var.length`
+
+### Supported expressions: 
+* unary numeric operator: - 
+* binary numeric operators: +, -, *, /, %  
+* binary comparative operators: ==, is, eq, <, lt, <=, lte, >, gt, >=, gte, !=, neq 
+* unary logical operators: not, !
+* binary logical operators: &&, and, ||, or
+* assignment operators: =, to, +=, -=, *=, /*, %=
+* parentheses
+* string concatenation
+
+### Supported functions as part of expressions:
+* `confirm(string)`
+* `prompt(string, string)`
+* `random(value, value)`
