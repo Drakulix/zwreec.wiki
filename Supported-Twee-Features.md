@@ -18,8 +18,12 @@ For more detailed information about our supported features and the full overview
 ### Supported text formatting:
 * bold
 * italic
+* underline
+* strikethrough
+* subscript
+* superscript
 * monospace
-* six different types of headings
+* five different types of headings
 
 ### Supported links:
 * `[[passage title]]`
