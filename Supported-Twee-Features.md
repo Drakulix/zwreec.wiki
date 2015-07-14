@@ -19,8 +19,7 @@ For more detailed information about our supported features and the full overview
 * bold
 * italic
 * monospace
-* bulleted list
-* five different types of headings
+* six different types of headings
 
 ### Supported links:
 * `[[passage title]]`
