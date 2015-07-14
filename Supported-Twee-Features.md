@@ -27,10 +27,10 @@ For more detailed information about our supported features and the full overview
 * `[[displayed text|title of passage][$variable ASSIGNMENT-OPERATOR expression]]`
 
 ### Supported macros:
-* `<<display expression>>` and its short form
+* `<<display Passagename>>` and its short form `<<Passagename>>`
 * `<<if expression>>`, `<<else>>`, `<<else if expression>>`, `<<elseif expression>>` and `<<endif>>`
 * `<<nobr>>` and `<<endnobr>>`
-* `<<print expression>>` and its short form
+* `<<print expression>>` and its short form `<<$var>>` and `<<$var OP expression>>`
 * `<<set $variable ASSIGNMENT-OPERATOR expression>>`
 * `<<silently>>` and `<<endsilently>>`
 
