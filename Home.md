@@ -1,8 +1,6 @@
 Welcome to the zwreec wiki!
 ---------------------------
 
-This stuff is still in heavy development.
-
 [Examples](https://www.dropbox.com/sh/lk6jes5e8eolzyj/AABKl6h-sI6BM8fDftVe22GUa?dl=0)
 
 Developers (ordered alphabetically):
@@ -10,7 +8,7 @@ Developers (ordered alphabetically):
 
 - Benjamin Zengin - b.zengin@fu-berlin.de
 - Erik Sporns - berikobama@zedat.fu-berlin.de
-- Finn Wilke - finn.wilke@fu-berlin.de
+- Finn
 - Franz Greiling - franz.greiling@fu-berlin.de
 - Irina Makarenko - irina.makarenko@fu-berlin.de
 - Kai
