@@ -1,7 +1,7 @@
 Welcome to the zwreec wiki!
 ---------------------------
 
-[Examples](https://www.dropbox.com/sh/lk6jes5e8eolzyj/AABKl6h-sI6BM8fDftVe22GUa?dl=0)
+See the sidebar on the right for more information about the project and the formal definitions the compiler is based on.
 
 Developers (ordered alphabetically):
 -----------
